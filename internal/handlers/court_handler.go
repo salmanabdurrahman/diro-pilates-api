@@ -11,7 +11,7 @@ import (
 func GetCourts(w http.ResponseWriter, r *http.Request) {
 	var courts []models.Court
 
-	if result := database.DB.Find(&courts); result.Error != nil {
+	if result := database.DB.Preload("Slots").Find(&courts); result.Error != nil {
 		utils.ErrorResponse(w, http.StatusInternalServerError, "Failed to fetch Courts data")
 		return
 	}
