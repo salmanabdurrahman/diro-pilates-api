@@ -21,6 +21,12 @@ func CreateReservation(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Validate required fields
+	if input.Date == "" || input.Timeslot == "" || input.UserID == "" || input.CourtID == 0 {
+		utils.ErrorResponse(w, http.StatusBadRequest, "All fields are required: date, timeslot, user_id, court_id")
+		return
+	}
+
 	var existingBooking models.Reservation
 	result := database.DB.Where("court_id = ? AND date = ? AND timeslot = ?", input.CourtID, input.Date, input.Timeslot).First(&existingBooking)
 
